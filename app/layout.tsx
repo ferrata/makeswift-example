@@ -7,6 +7,8 @@ import { MakeswiftProvider } from '@/lib/makeswift/provider'
 
 import './globals.css'
 
+type Params = Promise<{ lang: string; path?: string[] }>
+
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
@@ -16,11 +18,14 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode
+  params: Params
 }>) {
+  const { lang } = await params
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body className={inter.className}>
         <MakeswiftProvider previewMode={(await draftMode()).isEnabled}>
           {children}
