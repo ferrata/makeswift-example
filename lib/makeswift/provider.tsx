@@ -1,24 +1,19 @@
 'use client'
 
-import { ReactRuntimeProvider, RootStyleRegistry } from '@makeswift/runtime/next'
+import { ReactRuntimeProvider, RootStyleRegistry, type SiteVersion } from '@makeswift/runtime/next'
 
 import '@/lib/makeswift/components'
 import { runtime } from '@/lib/makeswift/runtime'
 
 export function MakeswiftProvider({
   children,
-  previewMode,
+  siteVersion,
 }: {
   children: React.ReactNode
-  previewMode: boolean
+  siteVersion: SiteVersion | null
 }) {
   return (
-    <ReactRuntimeProvider
-      previewMode={previewMode}
-      runtime={runtime}
-      apiOrigin={process.env.NEXT_PUBLIC_MAKESWIFT_API_ORIGIN}
-      appOrigin={process.env.NEXT_PUBLIC_MAKESWIFT_APP_ORIGIN}
-    >
+    <ReactRuntimeProvider siteVersion={siteVersion} runtime={runtime}>
       <RootStyleRegistry>{children}</RootStyleRegistry>
     </ReactRuntimeProvider>
   )
